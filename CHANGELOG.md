@@ -2,6 +2,32 @@
 
 ## [Unreleased]
 
+### Merged
+
+- Merged `upstream/main` at `7e7f17f4` into `dev` (merge base `3866a168`).
+- Resolved three conflicts by combining both sides:
+  - `src/App.tsx`: kept the fork's initial-load update check (`useUpdateStore`, `versionApi`,
+    `UpdateModal`, `resolveUpdateAvailability`) and added upstream's `useNotificationStore`
+    `sessionRevision` key on `NotificationContainer`.
+  - `src/features/providers/useProviderWorkbench.ts`: kept the fork's `resolveProxyUrl`
+    direct-connection handling and adopted upstream's simplified `apiKey` fallback (no
+    index-based restore), matching `tests/connectionEditor.test.ts`.
+  - `src/services/api/client.ts`: kept the fork's `server-commit-update` event and adopted
+    upstream's `canEmit(response.config)` stale-request guard for the commit and plugin-support
+    events.
+- Removed the unused `compareVersions` import from `src/pages/SystemPage.tsx` left by the
+  auto-merge; the fork's `resolveUpdateAvailability` remains the update-notification path.
+- Preserved all protected fork features: OAuth `noProxy`, protected Codex and Antigravity
+  providers, OAuth result modal, update notifications, and usage feature.
+
+### Validation
+
+- `bun run type-check`: pass.
+- `bun run test`: 2525 pass, 7 skip, 1 todo, 0 fail.
+- `bun run lint`: 0 errors, 5 pre-existing warnings.
+- `bun run build`: passed; single-file `dist/index.html` is 4,206.35 kB (gzip 1,360.44 kB).
+- Browser verification was not performed; no backend or mocked-auth session was available.
+
 ## [1.29.3] - 2026-11-24
 
 ### Merged

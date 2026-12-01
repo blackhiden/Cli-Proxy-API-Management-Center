@@ -6,7 +6,13 @@ import { ConfirmationModal } from '@/components/common/ConfirmationModal';
 import { LoginRevealVeil } from '@/components/common/LoginRevealVeil';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { ProtectedRoute } from '@/router/ProtectedRoute';
-import { useAuthStore, useLanguageStore, useThemeStore, useUpdateStore } from '@/stores';
+import {
+  useAuthStore,
+  useLanguageStore,
+  useNotificationStore,
+  useThemeStore,
+  useUpdateStore,
+} from '@/stores';
 import { versionApi } from '@/services/api';
 import { UpdateModal } from '@/components/common/UpdateModal';
 import { resolveUpdateAvailability, shouldCheckInitialUpdate } from '@/utils/updateNotification';
@@ -15,6 +21,8 @@ function RootShell() {
   const { updateInfo, updateModalOpen, setUpdateModalOpen, setUpdateInfo } = useUpdateStore();
   const auth = useAuthStore();
   const hasCheckedInitialUpdateRef = useRef(false);
+  // Discard notification exit animations together with their session.
+  const sessionRevision = useNotificationStore((state) => state.sessionRevision);
 
   const checkForUpdates = useCallback(async () => {
     try {
@@ -69,7 +77,7 @@ function RootShell() {
 
   return (
     <>
-      <NotificationContainer />
+      <NotificationContainer key={sessionRevision} />
       <ConfirmationModal />
       <Outlet />
       {updateInfo && (
