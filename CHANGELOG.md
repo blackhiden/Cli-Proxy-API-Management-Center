@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.29.4] - 2026-12-01
+
 ### Merged
 
 - Merged `upstream/main` at `7e7f17f4` into `dev` (merge base `3866a168`).
@@ -25,8 +27,10 @@
 - `bun run type-check`: pass.
 - `bun run test`: 2525 pass, 7 skip, 1 todo, 0 fail.
 - `bun run lint`: 0 errors, 5 pre-existing warnings.
-- `bun run build`: passed; single-file `dist/index.html` is 4,206.35 kB (gzip 1,360.44 kB).
+- `bun run build`: passed; single-file `dist/index.html` is 4,206.35 kB (gzip 1,360.43 kB).
 - Browser verification was not performed; no backend or mocked-auth session was available.
+- `bun run verify` was re-run on the `release/v1.29.4` branch before finishing: 2525 pass, 7 skip,
+  1 todo, 0 fail; lint 0 errors, 5 pre-existing warnings; build passed.
 
 ## [1.29.3] - 2026-11-24
 
