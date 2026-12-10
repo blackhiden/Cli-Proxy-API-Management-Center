@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### Merged
+
+- Resolved the merge conflict with `upstream/main` at `34951f816c2f55b736616b24c2e8e5e14c7af3d4`.
+- Combined upstream routing session-affinity rebind support with fork provider request-timeout overrides in
+  `src/hooks/useVisualConfig.ts` and the visual-config scalar parity suite.
+- Preserved the protected update-notification behavior in `src/pages/SystemPage.tsx` by using the
+  fork's semantic-version resolver and commit metadata while retaining the upstream merge state.
+
+### Validation
+
+- `bun run verify`: 2631 pass, 8 skip, 1 todo, 0 fail.
+- Lint: 0 errors, 5 pre-existing warnings.
+- Build: passed; single-file `dist/index.html` is 4,273.04 kB (gzip 1,378.06 kB).
+
 ## [1.29.4] - 2026-12-01
 
 ### Merged
