@@ -4,6 +4,14 @@
 
 ### Merged
 
+- Merged `upstream/main` at `2f5ab0ed` into `dev` (merge base `34951f81`).
+- Resolved the `src/pages/SystemPage.tsx` conflict by adopting upstream's redesigned system page
+  (model search, copy-to-clipboard values, sidebar resources and session sections) and re-applying
+  the fork's protected update-notification flow (`resolveUpdateAvailability`, `useUpdateStore`
+  commit metadata, update modal) on top of it. The main-repository quick link keeps pointing at
+  `UPSTREAM_REPOSITORY_URL` inside upstream's new `resources` list.
+- Preserved all protected fork features: OAuth `noProxy`, protected Codex and Antigravity providers,
+  OAuth result modal, update notifications, and usage feature.
 - Resolved the merge conflict with `upstream/main` at `34951f816c2f55b736616b24c2e8e5e14c7af3d4`.
 - Combined upstream routing session-affinity rebind support with fork provider request-timeout overrides in
   `src/hooks/useVisualConfig.ts` and the visual-config scalar parity suite.
@@ -12,9 +20,9 @@
 
 ### Validation
 
-- `bun run verify`: 2631 pass, 8 skip, 1 todo, 0 fail.
+- `bun run verify`: 2631 pass, 9 skip, 1 todo, 0 fail.
 - Lint: 0 errors, 5 pre-existing warnings.
-- Build: passed; single-file `dist/index.html` is 4,273.04 kB (gzip 1,378.06 kB).
+- Build: passed; single-file `dist/index.html` is 4,294.76 kB (gzip 1,383.01 kB).
 
 ## [1.29.4] - 2026-12-01
 

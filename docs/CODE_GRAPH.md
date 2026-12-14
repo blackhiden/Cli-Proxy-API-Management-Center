@@ -382,7 +382,7 @@ Dev-only: /__preview/quota-tiers is added only when import.meta.env.DEV is true
 
 #### [src/pages/SystemPage.tsx]
 
-- **Role:** System information, manual update check, model catalog, request-log toggle, local login-data clearing, and repository links.
+- **Role:** System information, manual update check, model catalog with local search and copy-to-clipboard values, request-log toggle, local login-data clearing, and repository links.
 - **Exports:** `SystemPage`.
 - **Dependencies:** `apiClient`, `configApi`, `modelsApi`, `versionApi`, stores, `useApiKeysForModels`, `resolveUpdateAvailability`, `updateChangelog`, icons.
 - **Incoming References:** `MainRoutes.tsx`.
