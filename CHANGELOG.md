@@ -2,6 +2,35 @@
 
 ## [Unreleased]
 
+## [1.29.9] - 2026-12-19
+
+### Merged
+
+- Merged `upstream/main` at `dab02725` into `dev` (merge base `2f5ab0ed`) with no conflicts.
+- Preserved all protected fork features: OAuth `noProxy`, protected Codex and Antigravity providers,
+  OAuth result modal, update notifications, and usage feature.
+
+### Added (from upstream)
+
+- ModelGo sponsor provider with its icon, brand logo, descriptor, sponsor bundle wiring, and
+  quick-fill support.
+- Google Ultra monthly quota: a single `getUsagePerUserQuota` request, camelCase/snake_case quota
+  field parsing, and a localized monthly bucket label.
+
+### Fixed (from upstream)
+
+- Auth-file quota controls stay visible on the `kimi-ai` tab by normalizing the quota provider key
+  before comparing it with the active filter.
+
+### Validation
+
+- `bun run verify`: 2634 pass, 9 skip, 1 todo, 0 fail.
+- Lint: 0 errors, 5 pre-existing warnings.
+- Build: passed; single-file `dist/index.html` is 4,302.41 kB (gzip 1,385.57 kB).
+- Browser verification was not performed; no backend or mocked-auth session was available.
+
+## [1.29.8] - 2026-12-15
+
 ### Merged
 
 - Merged `upstream/main` at `2f5ab0ed` into `dev` (merge base `34951f81`).
