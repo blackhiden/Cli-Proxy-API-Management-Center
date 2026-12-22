@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+## [1.29.10] - 2026-12-22
+
+### Merged
+
+- Merged `upstream/main` at `98adea31` into `dev` (merge base `dab02725`) with no conflicts.
+- Preserved all protected fork features: OAuth `noProxy`, protected Codex and Antigravity providers,
+  OAuth result modal, update notifications, and usage feature.
+
+### Fixed (from upstream)
+
+- APIKEY.FUN sponsor base URLs now point at the global (`https://ai.api.tm`) and mainland
+  (`https://slb.api.tm`) endpoints, with renamed `apikeyFunGlobal`/`apikeyFunMainland` route ids and
+  localized labels.
+
+### Validation
+
+- `bun run verify`: 2635 pass, 9 skip, 1 todo, 0 fail.
+- Lint: 0 errors, 5 pre-existing warnings.
+- Build: passed; single-file `dist/index.html` is 4,302.91 kB (gzip 1,385.66 kB).
+- Browser verification was not performed; no backend or mocked-auth session was available.
+
 ## [1.29.9] - 2026-12-19
 
 ### Merged
