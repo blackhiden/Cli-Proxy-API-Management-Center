@@ -112,12 +112,42 @@ test('blank OpenAI rows do not restore removed credentials at the same position'
     baseUrl: 'https://example.invalid',
     apiKeyEntries: ['fixture-a', 'fixture-b'].map((apiKey) => ({ apiKey })),
   };
+  const config = buildOpenAIConfig(
+    {
+      ...input,
+      apiKeyEntries: [
+        { apiKey: '', existingApiKey: 'fixture-a', sourceIndex: 0, proxyUrl: '' },
+        { apiKey: ' ', proxyUrl: '' },
+      ],
+    },
+    existing
+  );
+  expect(config.apiKeyEntries).toEqual([{ apiKey: 'fixture-a', sourceIndex: 0 }]);
+});
+
+test('OpenAI provider proxy is the key default and key proxies remain explicit overrides', () => {
   const config = buildOpenAIConfig({
     ...input,
+    proxyUrl: ' socks5://provider.example:1080 ',
     apiKeyEntries: [
-      { apiKey: '', existingApiKey: 'fixture-a', sourceIndex: 0, proxyUrl: '' },
-      { apiKey: ' ', proxyUrl: '' },
+      { apiKey: 'fixture-a', proxyUrl: '' },
+      { apiKey: 'fixture-b', proxyUrl: ' direct ' },
     ],
-  }, existing);
-  expect(config.apiKeyEntries).toEqual([{ apiKey: 'fixture-a', sourceIndex: 0 }]);
+  });
+  expect(config.proxyUrl).toBe('socks5://provider.example:1080');
+  expect(config.apiKeyEntries).toEqual([
+    { apiKey: 'fixture-a', proxyUrl: undefined },
+    { apiKey: 'fixture-b', proxyUrl: 'direct' },
+  ]);
+});
+
+test('OpenAI provider direct connection does not erase explicit key proxies', () => {
+  const config = buildOpenAIConfig({
+    ...input,
+    directConnection: true,
+    proxyUrl: 'http://ignored.example:8080',
+    apiKeyEntries: [{ apiKey: 'fixture', proxyUrl: 'http://key.example:8080' }],
+  });
+  expect(config.proxyUrl).toBe('direct');
+  expect(config.apiKeyEntries?.[0].proxyUrl).toBe('http://key.example:8080');
 });

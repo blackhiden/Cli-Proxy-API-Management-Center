@@ -344,7 +344,7 @@ export const buildOpenAIConfig = (
       ?.map((entry) => ({
         apiKey: entry.apiKey.trim() || entry.existingApiKey?.trim() || '',
         sourceIndex: entry.sourceIndex,
-        proxyUrl: resolveProxyUrl(input.directConnection, entry.proxyUrl),
+        proxyUrl: resolveProxyUrl(undefined, entry.proxyUrl),
         weight: entry.weight,
         authIndex: entry.authIndex?.trim() || undefined,
       }))
@@ -355,6 +355,7 @@ export const buildOpenAIConfig = (
     name: input.name.trim(),
     baseUrl: input.baseUrl.trim(),
     prefix: input.prefix.trim() || undefined,
+    proxyUrl: resolveProxyUrl(input.directConnection, input.proxyUrl),
     apiKeyEntries,
     disabled: input.disabled,
     ...pickProviderBehavior(input, 'openaiCompatibility'),
@@ -384,7 +385,7 @@ const buildSponsorOpenAIConfig = (
         {
           ...(firstExistingEntry ?? {}),
           apiKey,
-          proxyUrl: resolveProxyUrl(entry.directConnection, entry.proxyUrl),
+          proxyUrl: undefined,
           weight: entry.weight,
         },
       ]
@@ -396,6 +397,7 @@ const buildSponsorOpenAIConfig = (
     baseUrl: urls.openai,
     ...pickProviderBehavior(entry, 'openaiCompatibility'),
     prefix: entry.prefix.trim() || undefined,
+    proxyUrl: resolveProxyUrl(entry.directConnection, entry.proxyUrl),
     disabled: entry.disabled,
     disableCooling: entry.disableCooling,
     ...(entry.runtimePolicy ? buildRuntimePolicy(entry.runtimePolicy) : {}),

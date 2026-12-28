@@ -191,9 +191,12 @@ function buildInitialForm(
       apiKey: '',
       name: cfg.name ?? '',
       baseUrl: cfg.baseUrl ?? '',
-      proxyUrl: '',
+      proxyUrl: cfg.proxyUrl ?? '',
       directConnection:
-        apiKeyEntries.length > 0 && apiKeyEntries.every((entry) => isDirectProxyValue(entry.proxyUrl)),
+        cfg.proxyUrl !== undefined
+          ? isDirectProxyValue(cfg.proxyUrl)
+          : apiKeyEntries.length > 0 &&
+            apiKeyEntries.every((entry) => isDirectProxyValue(entry.proxyUrl)),
       prefix: cfg.prefix ?? '',
       disabled: cfg.disabled === true,
       disableCooling: cfg.disableCooling,
@@ -658,6 +661,10 @@ function ProviderFields({
                 {form.directConnection ? (
                   <span className={styles.labelHint}>
                     {t('providersPage.form.directConnectionOverridesProxyUrl')}
+                  </span>
+                ) : scope !== 'member' ? (
+                  <span className={styles.labelHint}>
+                    {t('providersPage.form.providerProxyHint')}
                   </span>
                 ) : null}
               </>,

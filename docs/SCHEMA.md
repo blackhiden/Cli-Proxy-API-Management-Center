@@ -51,6 +51,9 @@ Keys used in `localStorage` for client-side persistence:
   - Tiers, member weights, failover policies, and route assignments.
 - `ProviderDescriptor`:
   - Provider capabilities, protocol, authentication fields, and models.
+- `OpenAIProviderConfig`:
+  - Provider-level `proxyUrl` maps to the v8 group `proxy-url` default; each
+    `apiKeyEntries[].proxyUrl` entry is an explicit per-key override.
 
 ### Quota Models (`src/types/quota.ts`)
 - `QuotaInfo`:

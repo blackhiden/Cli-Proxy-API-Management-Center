@@ -284,7 +284,7 @@ Dev-only: /__preview/quota-tiers is added only when import.meta.env.DEV is true
 
 #### [src/features/providers/*]
 
-- **Role:** Provider workbench for keys, headers, proxies, model mappings, sponsor providers, and connectivity tests.
+- **Role:** Provider workbench for keys, headers, provider/key proxies, model mappings, sponsor providers, and connectivity tests.
 - **Exports:** `ProvidersWorkbenchPage`, descriptors, adapters, provider helpers.
 - **Key Files:** `descriptors.ts` (UI capabilities), `adapters.ts` (config-to-resource mapping), `useProviderWorkbench.ts`, `ProvidersWorkbenchPage.tsx`, `sheets/`, `components/` (brand panels, provider picker, connection/resource cards), `nativeConnectionForm.ts`, `nativeGroupSettings.ts`, `nativeSections.ts`, `connectionCardSummary.ts`, `resourceView.ts`, `validateConnectionPool.ts`, `sponsor*.ts`, `sponsorBundle.ts`, `aiCodeMirror.ts`, `modelEntries.ts`, `errorRules.ts`, `thinkingLevels.ts`, `discoverySelection.ts`, `sheets/forms/probeTransport.ts`.
 - **Dependencies:** `providersApi`, `modelsApi`, `apiCallApi`, config store, shared UI, types.

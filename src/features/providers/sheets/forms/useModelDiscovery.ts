@@ -99,9 +99,13 @@ export function useModelDiscovery(args: UseModelDiscoveryArgs): UseModelDiscover
           ? firstEntry?.apiKey?.trim() || firstEntry?.existingApiKey?.trim()
           : apiKey?.trim() || fallbackApiKey?.trim();
         const checkConnection = guardConfigConnection();
+        const entryProxyUrl = firstEntry?.proxyUrl?.trim() ? firstEntry.proxyUrl : proxyUrl;
+        const entrySavedProxyUrl = firstEntry?.savedProxyUrl?.trim()
+          ? firstEntry.savedProxyUrl
+          : savedProxyUrl;
         const transport = await resolveProbeTransport(
-          openai ? firstEntry?.proxyUrl : proxyUrl,
-          openai ? firstEntry?.savedProxyUrl : savedProxyUrl,
+          openai ? entryProxyUrl : proxyUrl,
+          openai ? entrySavedProxyUrl : savedProxyUrl,
           firstEntry?.authIndex?.trim() || authIndex,
           !key ||
             key.includes('$TOKEN$') ||

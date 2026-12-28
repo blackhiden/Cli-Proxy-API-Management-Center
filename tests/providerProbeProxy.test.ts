@@ -125,6 +125,7 @@ describe('provider probe proxy forwarding', () => {
       const probe = {
         ...args,
         brand: 'openaiCompatibility' as const,
+        proxyUrl: '',
         apiKeyEntries: [
           { apiKey: '', authIndex: 'fixture-index', proxyUrl: '', savedProxyUrl: 'direct' },
         ],
@@ -146,6 +147,7 @@ describe('provider probe proxy forwarding', () => {
         {
           ...args,
           brand: 'openaiCompatibility',
+          proxyUrl: '',
           apiKeyEntries: [' http://one.example:8080 ', 'direct', ''].map((proxyUrl) => ({
             apiKey: 'fixture-key',
             proxyUrl,
@@ -159,6 +161,30 @@ describe('provider probe proxy forwarding', () => {
       'http://one.example:8080',
       'direct',
       undefined,
+    ]);
+  });
+
+  test('OpenAI keys inherit the provider proxy and still honor key overrides', async () => {
+    requestSpy = spyOn(apiCallApi, 'request').mockResolvedValue(success);
+    const providerProxy = 'socks5://provider.example:1080';
+    const hook = captureHook(() =>
+      useConnectivityTest(
+        {
+          ...args,
+          brand: 'openaiCompatibility',
+          proxyUrl: providerProxy,
+          apiKeyEntries: [
+            { apiKey: 'fixture-key', proxyUrl: '' },
+            { apiKey: 'fixture-key', proxyUrl: ' direct ' },
+          ],
+        },
+        messages
+      )
+    );
+    await hook.runOpenAIAllKeys();
+    expect(requestSpy.mock.calls.map(([request]) => request.proxy_url)).toEqual([
+      providerProxy,
+      'direct',
     ]);
   });
 

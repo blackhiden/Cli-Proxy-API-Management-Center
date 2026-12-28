@@ -2450,6 +2450,7 @@
       "directConnection": "직접 연결(프록시 없음)",
       "directConnectionHint": "활성화하면 이 공급자는 시스템 프록시를 우회하여 직접 연결합니다.",
       "directConnectionOverridesProxyUrl": "직접 연결은 아래 프록시 URL을 재정의합니다.",
+      "providerProxyHint": "이 공급자의 모든 키에 적용되며, 키에 별도 프록시 URL이 설정된 경우 해당 값이 우선합니다.",
       "proxyUrl": "프록시 URL",
       "prefix": "접두사",
       "priority": "우선순위",

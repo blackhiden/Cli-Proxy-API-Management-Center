@@ -2501,6 +2501,7 @@
       "directConnection": "Direct connection (without proxy)",
       "directConnectionHint": "When enabled, this provider bypasses the system proxy and connects directly.",
       "directConnectionOverridesProxyUrl": "Direct connection overrides the proxy URL below.",
+      "providerProxyHint": "Applied to every key in this provider; a key-specific proxy URL overrides it.",
       "prefix": "Prefix",
       "priority": "Priority",
       "weight": "Scheduling weight",

@@ -222,6 +222,7 @@ const serializeOpenAIProvider = (provider: OpenAIProviderConfig) => {
       : [],
   };
   if (provider.prefix?.trim()) payload.prefix = provider.prefix.trim();
+  if (provider.proxyUrl?.trim()) payload['proxy-url'] = provider.proxyUrl.trim();
   if (provider.disabled !== undefined) payload.disabled = provider.disabled;
   if (provider.supportPromptCacheKey !== undefined)
     payload['support-prompt-cache-key'] = provider.supportPromptCacheKey;

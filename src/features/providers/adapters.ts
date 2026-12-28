@@ -157,7 +157,7 @@ export function openaiToResource(config: OpenAIProviderConfig, index: number): P
     apiKey: null,
     authIndex: config.authIndex ?? null,
     baseUrl: config.baseUrl ?? null,
-    proxyUrl: null,
+    proxyUrl: config.proxyUrl ?? null,
     prefix: config.prefix ?? null,
     modelCount: config.models?.length ?? 0,
     models: collectModelNames(config.models),
@@ -274,6 +274,7 @@ function sponsorRawToResource(
       .filter(Boolean)
       .join(' / '),
     proxyUrl:
+      raw.openai[0]?.config.proxyUrl ??
       firstOpenAIEntry?.proxyUrl ??
       raw.codex.find((item) => item.config.proxyUrl)?.config.proxyUrl ??
       raw.claude.find((item) => item.config.proxyUrl)?.config.proxyUrl ??

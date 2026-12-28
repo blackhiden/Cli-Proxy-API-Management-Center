@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+### Added
+
+- OpenAI-compatible provider forms on `/ai-providers` now expose a provider-level
+  proxy URL and inheritance hint. The provider proxy is persisted on the v8
+  provider group, applies to every key, and is overridden by key-specific proxy
+  values.
+
+### Fixed
+
+- Provider connectivity and model-discovery probes for OpenAI-compatible
+  providers inherit the provider-level proxy when the selected key has no
+  override, while preserving key-specific proxy and saved-proxy fallback
+  behavior.
+- OpenAI-compatible provider updates preserve the provider proxy and per-key
+  overrides across edit, clear, and create flows.
+
 ## [1.29.10] - 2026-12-22
 
 ### Merged

@@ -8,6 +8,7 @@ import { BaseProviderForm } from '@/features/providers/sheets/forms/BaseProvider
 import { SponsorProviderForm } from '@/features/providers/sheets/forms/SponsorProviderForm';
 import { CheckboxField } from '@/features/providers/sheets/forms/CheckboxField';
 import { ResourceDetailView } from '@/features/providers/sheets/ResourceDetailView';
+import { openaiToResource } from '@/features/providers/adapters';
 import { getSponsorProviderDefinition } from '@/features/providers/sponsorDefinitions';
 import type { NativeProviderFamily } from '@/services/api/providers';
 import type {
@@ -115,6 +116,31 @@ describe('provider form notes', () => {
 
   test('optional base URL is not marked required', () => {
     expect(elementWithId(renderBase('gemini'), 'baseUrl')).not.toContain('aria-required');
+  });
+
+  test('OpenAI-compatible provider form exposes the provider-level proxy and inheritance hint', () => {
+    const resource = openaiToResource(
+      {
+        name: 'compat',
+        baseUrl: 'https://example.invalid/v1',
+        proxyUrl: 'socks5://provider.example:1080',
+        apiKeyEntries: [{ apiKey: 'fixture' }],
+      },
+      0
+    );
+    const html = render(
+      createElement(BaseProviderForm, {
+        brand: 'openaiCompatibility',
+        resource,
+        mode: 'edit',
+        mutating: false,
+        formId: 'f',
+        onSubmit: async () => {},
+      })
+    );
+    expect(elementWithId(html, 'proxy')).toContain('value="socks5://provider.example:1080"');
+    expect(html).toContain(form.providerProxyHint);
+    expectNoTipInsideLabel(html);
   });
 
   test('claude: fingerprint and behavior notes are InfoTips', () => {
