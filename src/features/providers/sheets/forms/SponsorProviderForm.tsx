@@ -207,12 +207,13 @@ const sponsorEntryFromOpenAI = (
   config: SponsorProviderRaw['openai'][number]['config']
 ): SponsorKeyEntryInput => {
   const firstEntry = config.apiKeyEntries?.find((entry) => entry.apiKey?.trim());
+  const proxyUrl = config.proxyUrl ?? firstEntry?.proxyUrl ?? '';
   return {
     ...emptySponsorKeyEntry(definition, 'openai'),
     existingApiKey: firstEntry?.apiKey ?? '',
     baseUrl: definition.resolveBaseUrl(config.baseUrl),
-    proxyUrl: firstEntry?.proxyUrl ?? '',
-    directConnection: isDirectProxyValue(firstEntry?.proxyUrl),
+    proxyUrl,
+    directConnection: isDirectProxyValue(proxyUrl),
     prefix: config.prefix ?? '',
     disabled: config.disabled === true,
     disableCooling: config.disableCooling,
@@ -664,7 +665,6 @@ function SponsorKeyEntryCard({
                 </span>
               ) : null}
             </div>
-
           </FormSection>
 
           <FormSection title={t('providersPage.form.sections.routing')}>

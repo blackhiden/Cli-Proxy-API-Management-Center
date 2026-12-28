@@ -2495,6 +2495,7 @@
       "directConnection": "直連（不使用代理）",
       "directConnectionHint": "啟用後此供應商繞過系統代理,直接連接。",
       "directConnectionOverridesProxyUrl": "直連會覆蓋下方的代理 URL。",
+      "providerProxyHint": "套用至此供應商下的所有金鑰；金鑰個別設定的代理 URL 會覆蓋此項。",
       "prefix": "前綴",
       "priority": "優先級",
       "weight": "調度權重",

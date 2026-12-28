@@ -475,6 +475,48 @@ test('editing visible OpenAI keys keeps keyless members and their routing settin
   expect(b.groups()[0].keys).toEqual([hidden, tail]);
 });
 
+test('OpenAI provider-group proxy serializes, inherits, and preserves key overrides', async () => {
+  const group = {
+    name: 'compat',
+    'base-url': 'https://example.invalid',
+    'proxy-url': ' socks5://provider.example:1080 ',
+    keys: [{ 'api-key': 'fixture-a' }, { 'api-key': 'fixture-b', 'proxy-url': 'direct' }],
+  };
+  const b = backend('openai-compatibility', [group]);
+  const current = (await providersApi.getOpenAIProviders())[0];
+  expect(current.proxyUrl).toBe(' socks5://provider.example:1080 ');
+  expect(current.apiKeyEntries.map((entry) => entry.proxyUrl)).toEqual([undefined, 'direct']);
+
+  await providersApi.updateOpenAIProvider(current.name, 0, {
+    ...current,
+    priority: 3,
+    proxyUrl: 'http://new-provider.example:8080',
+  });
+  expect(b.groups()[0]).toMatchObject({
+    'proxy-url': 'http://new-provider.example:8080',
+    priority: 3,
+    keys: group.keys,
+  });
+
+  const next = (await providersApi.getOpenAIProviders())[0];
+  await providersApi.updateOpenAIProvider(next.name, 0, { ...next, proxyUrl: undefined });
+  expect(b.groups()[0]['proxy-url']).toBeUndefined();
+  expect(b.groups()[0].keys).toEqual(group.keys);
+
+  const created = backend('openai-compatibility', []);
+  await providersApi.createOpenAIProvider({
+    name: 'new',
+    baseUrl: 'https://new.example.invalid',
+    proxyUrl: ' direct ',
+    apiKeyEntries: [{ apiKey: 'fixture' }],
+  });
+  expect(created.groups()[0]).toMatchObject({
+    name: 'new',
+    'proxy-url': 'direct',
+    keys: [{ 'api-key': 'fixture' }],
+  });
+});
+
 test('OpenAI group headers retain auth-index while edited credentials drop response metadata', async () => {
   const group = {
     name: 'compat',

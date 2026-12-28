@@ -248,6 +248,8 @@ export function useConnectivityTest(
       }
       const entry = apiKeyEntries?.[idx];
       const entryKey = (entry?.apiKey ?? '').trim() || (entry?.existingApiKey ?? '').trim();
+      const entryProxyUrl = entry?.proxyUrl?.trim() ? entry.proxyUrl : proxyUrl;
+      const entrySavedProxyUrl = entry?.savedProxyUrl?.trim() ? entry.savedProxyUrl : savedProxyUrl;
       const resolvedAuthIndex =
         (entry?.authIndex ?? '').trim() || (authIndex ?? '').trim() || undefined;
       if (!entryKey && !resolvedAuthIndex) {
@@ -284,7 +286,7 @@ export function useConnectivityTest(
         const result = await requestProbe(
           {
             authIndex: resolvedAuthIndex,
-            proxy_url: entry?.proxyUrl,
+            proxy_url: entryProxyUrl,
             method: 'POST',
             url: endpoint,
             header: headerObj,
@@ -297,7 +299,7 @@ export function useConnectivityTest(
                 : { max_tokens: 5 }),
             }),
           },
-          entry?.savedProxyUrl
+          entrySavedProxyUrl
         );
         if (result.statusCode < 200 || result.statusCode >= 300) {
           throw new Error(getApiCallErrorMessage(result));
@@ -322,6 +324,8 @@ export function useConnectivityTest(
       formHeaders,
       messages,
       models,
+      proxyUrl,
+      savedProxyUrl,
       testModel,
       updateOpenaiStatus,
     ]

@@ -303,6 +303,8 @@ const normalizeOpenAIProvider = (
     ...normalizeRuntimePolicy(provider),
   };
 
+  const proxyUrl = provider['proxy-url'];
+  if (proxyUrl) result.proxyUrl = String(proxyUrl);
   const supportPromptCacheKey = normalizeBoolean(provider['support-prompt-cache-key']);
   if (supportPromptCacheKey !== undefined) result.supportPromptCacheKey = supportPromptCacheKey;
   const disabled = normalizeBoolean(provider.disabled);
