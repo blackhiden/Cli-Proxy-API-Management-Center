@@ -2496,6 +2496,7 @@
       "directConnectionHint": "启用后此提供商绕过系统代理,直接连接。",
       "directConnectionOverridesProxyUrl": "直连会覆盖下方的代理 URL。",
       "providerProxyHint": "应用于该提供商下的所有密钥；密钥单独设置的代理 URL 会覆盖此项。",
+      "providerProxyBadge": "密钥继承",
       "prefix": "前缀",
       "priority": "优先级",
       "weight": "调度权重",

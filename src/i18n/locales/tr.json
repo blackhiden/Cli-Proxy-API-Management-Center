@@ -2450,6 +2450,7 @@
       "directConnectionHint": "Etkinleştirildiğinde bu sağlayıcı sistem proxy'sini atlayarak doğrudan bağlanır.",
       "directConnectionOverridesProxyUrl": "Doğrudan bağlantı aşağıdaki proxy URL'sini geçersiz kılar.",
       "providerProxyHint": "Bu sağlayıcıdaki tüm anahtarlara uygulanır; anahtar kendi proxy URL'sini ayarladıysa bu değer geçersiz kılınır.",
+      "providerProxyBadge": "Anahtarlara devralınır",
       "proxyUrl": "Proxy URL",
       "prefix": "Önek",
       "priority": "Öncelik",

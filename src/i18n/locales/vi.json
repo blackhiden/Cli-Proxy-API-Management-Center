@@ -2288,6 +2288,7 @@
       "directConnectionHint": "Khi bật, provider này bỏ qua proxy hệ thống và kết nối trực tiếp.",
       "directConnectionOverridesProxyUrl": "Kết nối trực tiếp ghi đè URL proxy bên dưới.",
       "providerProxyHint": "Áp dụng cho mọi API key trong provider này trừ khi API key tự đặt URL proxy riêng.",
+      "providerProxyBadge": "API key kế thừa",
       "prefix": "Tiền tố",
       "priority": "Ưu tiên",
       "weight": "Trọng số điều phối",

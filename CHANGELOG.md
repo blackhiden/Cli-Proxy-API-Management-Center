@@ -5,9 +5,9 @@
 ### Added
 
 - OpenAI-compatible provider forms on `/ai-providers` now expose a provider-level
-  proxy URL and inheritance hint. The provider proxy is persisted on the v8
-  provider group, applies to every key, and is overridden by key-specific proxy
-  values.
+  proxy URL and compact inheritance badge. The provider proxy is persisted on the
+  v8 provider group, applies to every key, and is overridden by key-specific
+  proxy values.
 
 ### Fixed
 

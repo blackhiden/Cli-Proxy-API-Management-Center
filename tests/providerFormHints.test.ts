@@ -139,7 +139,8 @@ describe('provider form notes', () => {
       })
     );
     expect(elementWithId(html, 'proxy')).toContain('value="socks5://provider.example:1080"');
-    expect(html).toContain(form.providerProxyHint);
+    expect(html).toContain(form.providerProxyBadge);
+    expect(html).toContain(`title="${form.providerProxyHint}"`);
     expectNoTipInsideLabel(html);
   });
 

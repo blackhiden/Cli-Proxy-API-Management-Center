@@ -663,8 +663,11 @@ function ProviderFields({
                     {t('providersPage.form.directConnectionOverridesProxyUrl')}
                   </span>
                 ) : scope !== 'member' ? (
-                  <span className={styles.labelHint}>
-                    {t('providersPage.form.providerProxyHint')}
+                  <span
+                    className={styles.entryBadge}
+                    title={t('providersPage.form.providerProxyHint')}
+                  >
+                    {t('providersPage.form.providerProxyBadge')}
                   </span>
                 ) : null}
               </>,
