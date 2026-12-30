@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
+
+concurrency:
+  group: release-${{ github.sha }}
+  cancel-in-progress: true
 
 jobs:
   build-and-release:
@@ -18,6 +24,22 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Resolve release tag
+        id: release_tag
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+          else
+            tag="$(git tag --points-at HEAD --list 'v*' --sort=-v:refname | head -n 1)"
+          fi
+          if [ -z "${tag}" ]; then
+            echo "No version tag points at HEAD; skipping release."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,18 +57,22 @@ jobs:
       - name: Build all-in-one HTML
         run: bun run build
         env:
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ steps.release_tag.outputs.tag || github.ref_name }}
 
       - name: Prepare release assets
+        if: steps.release_tag.outputs.tag != ''
         run: |
           cd dist
           mv index.html management.html
           ls -lh management.html
 
       - name: Generate release notes
+        if: steps.release_tag.outputs.tag != ''
+        env:
+          CURRENT_TAG: ${{ steps.release_tag.outputs.tag }}
         run: |
           set -euo pipefail
-          current_tag="${GITHUB_REF_NAME}"
+          current_tag="${CURRENT_TAG}"
           previous_tag="$(git tag --list 'v*' --sort=-v:refname | grep -v "^${current_tag}$" | head -n 1 || true)"
           if [ -n "${previous_tag}" ]; then
             range="${previous_tag}..${current_tag}"
@@ -58,8 +84,10 @@ jobs:
           git log --pretty=format:"- %h %s" "${range}" >> release-notes.md
 
       - name: Create Release
+        if: steps.release_tag.outputs.tag != ''
         uses: softprops/action-gh-release@v1
         with:
+          tag_name: ${{ steps.release_tag.outputs.tag }}
           files: dist/management.html
           body_path: release-notes.md
           draft: false

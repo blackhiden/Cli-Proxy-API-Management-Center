@@ -98,7 +98,7 @@ bun run build
 <details>
 <summary><strong>发布细节</strong></summary>
 
-- `vX.Y.Z` 格式的标签会触发[发布工作流](.github/workflows/release.yml)。
+- 推送到 `main` 或推送 `v*` 标签会触发[发布工作流](.github/workflows/release.yml)，并发布指向该提交的版本标签。
 - UI 版本在构建时注入，依次取自 `VERSION`、git tag、package 版本，最终回退为 `dev`。
 - 使用 Hash 路由与 ES2020 构建目标，保持部署简单。
 
