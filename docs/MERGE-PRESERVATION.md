@@ -75,7 +75,6 @@ See `session.md` for documentation of protected features that must be preserved 
 - Protected OAuth providers (Codex, Antigravity)
 - OAuth result modal
 - Update notification system
-- Usage feature
 - Provider-level proxy for OpenAI-compatible providers (`FORK-PROVIDER-PROXY-OPENAI-COMPAT`)
 
 These functional features have higher preservation priority than visual customizations.

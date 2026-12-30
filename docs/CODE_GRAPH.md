@@ -161,7 +161,6 @@ main.tsx
         │                     ├─> features/config
         │                     ├─> features/logs
         │                     ├─> features/plugins
-        │                     ├─> features/usage
         │                     └─> pages/SystemPage + auth-file editors
         └─> RootShell overlays: NotificationContainer, ConfirmationModal,
               UpdateModal, LoginRevealVeil
@@ -215,7 +214,7 @@ Dev-only: /__preview/quota-tiers is added only when import.meta.env.DEV is true
   - Auth files: `/auth-files`, `/auth-files/oauth-excluded`, `/auth-files/oauth-model-alias`.
   - OAuth: `/oauth`.
   - Routing: `/routing`.
-  - Quota: `/quota`; Usage: `/usage`; Logs: `/logs`; Config: `/config`; System: `/system`.
+  - Quota: `/quota`; Logs: `/logs`; Config: `/config`; System: `/system`.
   - Plugin routes are conditional on `useAuthStore.supportsPlugin`: `/plugins`, `/plugins?view=store` via `/plugin-store` redirect, and `/plugin-pages/:pluginId/:menuIndex`.
   - Legacy aliases `/settings` and `/api-keys` redirect to `/config`; unknown routes redirect to `/`.
   - Plugin paths redirect to `/` when the backend does not advertise plugin support.
@@ -354,15 +353,6 @@ Dev-only: /__preview/quota-tiers is added only when import.meta.env.DEV is true
 - **Key Files:** `PluginsPage.tsx`, `PluginResourcePage.tsx`, `pluginsView.ts`, `pluginResources.ts`, `pluginStoreEntries.ts`, `pluginStatus.ts`, `pluginConfigDraft.ts`, `pluginLogo.ts`, `pluginPolling.ts`, `pluginReleaseVersions.ts`, `pluginSearch.ts`, `hooks/`.
 - **Dependencies:** `pluginsApi`, `pluginStoreApi`, `apiCallApi`, auth store, shared UI.
 - **Incoming References:** `MainRoutes.tsx` (gated), `MainLayout.tsx` (dynamic sidebar resources), `features/oauth` (plugin OAuth entries).
-
-#### [src/features/usage/*]
-
-- **Role:** Usage & analytics page with a React Flow topology diagram and static overview cards.
-- **Exports:** `UsagePage`.
-- **Key Files:** `UsagePage.tsx`, `components/FlowTopology.tsx`, `components/nodes/RouterNode.tsx`, `components/nodes/ProviderNode.tsx`, `components/edges/ElectricEdge.tsx`.
-- **Dependencies:** `reactflow`, `useHeaderRefresh`, local SCSS.
-- **Current Limitation:** Uses mock provider data and hard-coded English copy; no backend usage API is wired at this commit.
-- **Incoming References:** `MainRoutes.tsx`.
 
 ---
 
@@ -693,7 +683,6 @@ Dev-only: /__preview/quota-tiers is added only when import.meta.env.DEV is true
 - `docs/management-api.md` still describes `/v0/management`, a v7 version floor, and a Live Flow WebSocket that has no source implementation. Treat it as historical; `AGENTS.md` and source are authoritative.
 - `docs/SPECIFICATION.md` still says four locales and that `OAuthPage.tsx` imports the protected OAuth domain. The code has seven locales and the protected domain is contract-only.
 - `CONTRIBUTING.md` still says Bun 1.3.14 and four locales. `package.json`, CI, and `AGENTS.md` use Bun 1.4.3 and seven locales.
-- `docs/USAGE_FEATURE.md` describes the usage topology as a completed feature; the page still uses mock data and hard-coded English copy.
 - These discrepancies were recorded in `session.md` rather than silently changing protected-feature specifications during a documentation scan.
 
 ### Common Mistakes

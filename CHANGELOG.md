@@ -18,6 +18,11 @@
 - OpenAI-compatible provider updates preserve the provider proxy and per-key
   overrides across edit, clear, and create flows.
 
+### Removed
+
+- Removed the UI Usage & Analytics page (`/usage`), its sidebar entry and icon, the mock flow
+  topology components, locale labels, and the `reactflow` dependency.
+
 ## [1.29.10] - 2026-12-22
 
 ### Merged

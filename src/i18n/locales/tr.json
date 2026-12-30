@@ -110,8 +110,6 @@
     "status": "Bağlantı Durumu:"
   },
   "nav": {
-    "usage": "Kullanım ve Analitik",
-
     "dashboard": "Pano",
     "quick_start": "Hızlı Başlangıç",
     "ai_providers": "AI Sağlayıcıları",
@@ -132,8 +130,6 @@
     "control": "Denetim"
   },
   "nav_meta": {
-    "usage": "İstek analitiği ve akış topolojisi",
-
     "plugin_store": "Eklenti keşfet ve yükle",
 
     "dashboard": "İşletim Özeti",

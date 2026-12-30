@@ -112,8 +112,6 @@
     "status": "連線狀態:"
   },
   "nav": {
-    "usage": "用量分析",
-
     "dashboard": "儀表板",
     "quick_start": "快速開始",
     "ai_providers": "AI 供應商",
@@ -134,8 +132,6 @@
     "control": "控制"
   },
   "nav_meta": {
-    "usage": "請求分析與流量拓撲",
-
     "plugin_store": "發現並安裝外掛",
 
     "dashboard": "運行總覽",
