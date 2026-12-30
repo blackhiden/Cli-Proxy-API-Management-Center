@@ -110,8 +110,6 @@
     "status": "Trạng thái kết nối:"
   },
   "nav": {
-    "usage": "Sử dụng & Phân tích",
-
     "dashboard": "Bảng điều khiển",
     "quick_start": "Bắt đầu nhanh",
     "ai_providers": "AI Provider",
@@ -132,8 +130,6 @@
     "control": "Điều khiển"
   },
   "nav_meta": {
-    "usage": "Phân tích yêu cầu & topology luồng",
-
     "plugin_store": "Khám phá & cài đặt plugin",
 
     "dashboard": "Tổng quan vận hành",

@@ -110,8 +110,6 @@
     "status": "연결 상태:"
   },
   "nav": {
-    "usage": "사용량 및 분석",
-
     "dashboard": "대시보드",
     "quick_start": "빠른 시작",
     "ai_providers": "AI 공급자",
@@ -132,8 +130,6 @@
     "control": "제어"
   },
   "nav_meta": {
-    "usage": "요청 분석 및 흐름 토폴로지",
-
     "plugin_store": "플러그인 검색 및 설치",
 
     "dashboard": "운영 개요",
